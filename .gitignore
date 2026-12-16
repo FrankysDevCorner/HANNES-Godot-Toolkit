@@ -1,0 +1,13 @@
+# Godot editor and import cache
+.godot/
+.import/
+*.tmp
+*.log
+__pycache__/
+*.pyc
+# Local generated terrain and playtest artifacts
+HANNES_Terrains/
+examples/*.scn
+examples/*.tscn
+examples/*.png
+examples/*.import

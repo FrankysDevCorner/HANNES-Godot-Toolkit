@@ -1,0 +1,31 @@
+# Changes
+
+## R4 · 0.1.0-r4 · Private evaluation
+
+- Enlarged the native indeterminate progress bar in the fixed footer, increased active status contrast, and show Working… during operations. No estimated percentages or processing changes.
+
+## R3 · 0.1.0-r3 · Private evaluation
+
+- Restyled the native dock with HANNES branding, theme-aware neutral surfaces and a green primary playtest action.
+- Grouped import, current terrain details, dimensions and collapsed advanced settings. Inapplicable actions are hidden; pending changes reveal the discard action and collision/spawn warning.
+- Kept stage feedback and Quick Playtest outside the scrolling content. First-use help is available in the header.
+- Kept the custom dock text in English independently of editor translation; the native Godot interface is unchanged.
+- Added narrow native Control layout checks. No change to import, terrain preparation, physics, runtime controller or scene format; the R2 demo remains valid.
+
+## R2 · 0.1.0-r2 · Private evaluation
+
+- Bring the HANNES dock forward and expose it under Project → Tools.
+- Select self-contained GLBs from any directory; import through native Godot without overwriting existing project assets.
+- Contextual guidance and staged activity feedback; Quick Playtest and collapsed advanced controls.
+- Width/depth and vertical exaggeration, linked horizontal proportions, reset and undo/redo; invalidate managed collision and spawn atomically.
+- Explicit playtest running/starting states and repeatable stop/start.
+- Preserve manual workflows, ordinary Godot output scenes and embedded runtime controller.
+
+## R1 · 0.1.0 · Private evaluation
+
+- Added a native Godot 4.8 dock for imported terrain scenes, transformed bounds and triangle counts.
+- Added static mesh collision, reuse of Godot collision imports, layer settings and undoable ground placement.
+- Added a separate playable scene with an embedded controller and a standalone sample project.
+- Included editor, geometry and runtime tests plus a reproducible HANNES fixture recipe.
+
+No changes to HANNES, its project format or its GLB exporter.

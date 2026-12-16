@@ -1,4 +1,4 @@
-# Installation · 0.1.0-r4
+# Installation · 1.0.0
 
 ## Start with an existing or empty Godot project
 

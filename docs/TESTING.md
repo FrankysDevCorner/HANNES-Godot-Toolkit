@@ -41,7 +41,7 @@ BENCH separates load and preparation, exact shape creation and two searches afte
 
 ## R4 verification (Godot 4.8 Standard)
 
-The full headless runner passed at 128 × 128 and 256 × 256 on Linux: 82 and 83 geometry/editor assertions, respectively, plus both standalone runtime gates per resolution. The new R4 activity feedback assertion passed at both sizes. Franky accepted the progress feedback visually on Windows. The 512/1024 stress tests were previously run on R2; they were not repeated for this UI-only revision.
+The full headless runner passed at 128 × 128 and 256 × 256 on Linux: 82 and 83 geometry/editor assertions, respectively, plus both standalone runtime gates per resolution. The new R4 activity feedback assertion passed at both sizes. The progress feedback was visually accepted on Windows. The 512/1024 stress tests were previously run on R2; they were not repeated for this UI-only revision.
 
 ## Graphical acceptance
 

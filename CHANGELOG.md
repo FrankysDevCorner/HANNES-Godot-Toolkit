@@ -1,5 +1,13 @@
 # Changes
 
+## 1.0.0 Stable · 2026-12-16
+
+First public release, based on the tested R4 evaluation. No functional changes.
+
+- Import terrain GLBs, adjust dimensions, prepare exact collision and place spawn points.
+- Quick Playtest with a first-person controller, clear progress feedback and standalone playable scenes.
+- MIT licensed, native GDScript, independent of HANNES Terrain Studio. Tested with Godot 4.8 Standard.
+
 ## R4 · 0.1.0-r4 · Private evaluation
 
 - Enlarged the native indeterminate progress bar in the fixed footer, increased active status contrast, and show Working… during operations. No estimated percentages or processing changes.

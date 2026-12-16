@@ -2,7 +2,11 @@
 
 **Easy to learn. Powerful by design.**
 
-A free, independent MIT-licensed toolkit that turns a static landscape into a playable, editable Godot scene. Current private evaluation: **0.1.0-r4**, tested with Godot 4.8 Standard. Written in GDScript. No service, account, telemetry, runtime libraries or HANNES installation required.
+A free, independent MIT-licensed toolkit that turns a static landscape into a playable, editable Godot scene. **Version 1.0.0 Stable**, tested with Godot 4.8 Standard. Written in GDScript. No service, account, telemetry, runtime libraries or HANNES installation required.
+
+## Download
+
+Get the installable addon ZIP from [GitHub Releases](https://github.com/FrankysDevCorner/HANNES-Godot-Toolkit/releases). You do not need the developer project or HANNES Terrain Studio.
 
 ## Your first terrain
 

@@ -14,11 +14,9 @@ $env:GODOT_BIN = 'C:\Tools\Godot_console.exe'
 python tests/run.py 128
 ```
 
-The runner uses temporary project and external source folders. It checks original R1 geometry/editor/runtime behaviour, R2 dimensions and original-resource preservation, managed collision and spawn invalidation/undo/redo, native external import with duplicate naming and keyboard/controller operation on the scaled scene. It also launches and stops the generated test using Godot's headless child process, then repeats the quick action. It imports the GLBs, exercises geometry and physics, benchmarks one mesh, installs a temporary editor fixture, saves and reloads scenes, toggles the plugin and removes the addons before running the controller. A missing stage marker, error, failed assertion, timeout or nonzero exit fails the run. The fixture directory is ignored in the normal developer project.
+The runner creates a temporary project and a separate external source directory. It checks mesh transforms, collision reuse and baking, spawn placement, resizing, undo/redo, save and reload, duplicate imports and preservation of source assets. The editor fixture starts and stops Quick Playtest twice and toggles the plugin. The runner then removes the addons and tests movement and input on the original and resized scenes.
 
-R3 additionally instantiates a native dock in the headless editor and checks its minimum-size layout, fixed footer during overflow/scrolling, long filename tooltips, translation boundary, hidden inapplicable actions, pending-state warning, help and advanced collapse, and busy/running state.
-
-R4 additionally checks the enlarged native indeterminate progress bar and the Working… busy label.
+Headless dock checks cover narrow layouts, scrolling, the fixed footer, long filenames, English labels, contextual actions, dimension warnings, help, advanced settings, the activity bar and running state. A missing stage marker, error, failed assertion, timeout or nonzero exit fails the run.
 
 ## Large fixtures
 
@@ -39,10 +37,6 @@ godot --headless -s tests/bench.gd -- 512
 
 BENCH separates load and preparation, exact shape creation and two searches after shape generation. Measure maximum resident memory externally. These are single process timings without the editor UI or scene save.
 
-## R4 verification (Godot 4.8 Standard)
-
-The full headless runner passed at 128 × 128 and 256 × 256 on Linux: 82 and 83 geometry/editor assertions, respectively, plus both standalone runtime gates per resolution. The new R4 activity feedback assertion passed at both sizes. The progress feedback was visually accepted on Windows. The 512/1024 stress tests were previously run on R2; they were not repeated for this UI-only revision.
-
 ## Graphical acceptance
 
 0. Inspect the dock in a narrow and wide editor sidebar, in the dark and light editor theme (reload the plugin after changing theme). Confirm the English labels even with a German editor locale. Check the header help, status and Quick Playtest remain reachable when scrolling. Check keyboard focus, text contrast and any title truncation.
@@ -52,4 +46,4 @@ The full headless runner passed at 128 × 128 and 256 × 256 on Linux: 82 and 83
 4. Save and play. Test WASD in all directions, Shift, Space, mouse, R, Escape and recapture. While playing, confirm the actions indicate a running playtest and cannot start another. Stop with F8 and repeat. Check the original main scene and input actions.
 5. Disable the plugin and reopen the saved scenes. Run a generated standalone playtest without the addon.
 
-The checklist describes additional acceptance steps. Only the explicitly recorded results are claimed. Runtime/editor assertions and R3 layout measurements execute headless. Actual rendered appearance, contrast, pointer and keyboard focus under Windows, and visible status at high density still require hands-on acceptance. Earlier screenshots are not R3 evidence.
+Headless runs measure layout and exercise editor and runtime logic. Check rendered appearance, contrast, input focus and high-density displays manually. The graphical editor uses a different scene save path from the headless runner.

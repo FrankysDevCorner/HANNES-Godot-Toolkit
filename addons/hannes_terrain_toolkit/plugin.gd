@@ -272,7 +272,6 @@ func generate_scene() -> String:
 	for i in 60:
 		await get_tree().process_frame
 		if current() and current().scene_file_path == target:
-			new_source = false
 			clear_selected()
 			refresh()
 			EditorInterface.set_main_screen_editor("3D")

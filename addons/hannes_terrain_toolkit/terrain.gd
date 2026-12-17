@@ -31,6 +31,9 @@ static func inspect(root: Node3D) -> Dictionary:
 		return {"error": "No usable terrain found. Choose a planar GLB with a ground surface."}
 	return {"count": count, "triangles": triangles, "bounds": bounds}
 
+static func needs_bake(basis: Basis) -> bool:
+	return not (basis.is_conformal() and is_equal_approx(basis.x.length(), 1.0) and basis.determinant() > 0)
+
 # Flatten imported Node3D transforms without instantiating the GLB as an inherited scene.
 static func prepare(source: PackedScene, path: String) -> Dictionary:
 	if source == null or not source.can_instantiate() or path.get_extension().to_lower() != "glb":
@@ -64,7 +67,7 @@ static func prepare(source: PackedScene, path: String) -> Dictionary:
 		part.owner = root
 		# Godot imports the HANNES -col suffix as a nested static body.
 		for child in m.get_children():
-			if child is StaticBody3D and part.transform.basis.is_conformal() and is_equal_approx(part.transform.basis.x.length(), 1.0) and part.transform.basis.determinant() > 0:
+			if child is StaticBody3D and not needs_bake(part.transform.basis):
 				var body := StaticBody3D.new()
 				body.name = child.name
 				body.transform = child.transform

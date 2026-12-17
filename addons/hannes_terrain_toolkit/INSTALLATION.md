@@ -1,9 +1,9 @@
-# Installation · 1.0.0
+# Installation · 1.0.1
 
 ## Start with an existing or empty Godot project
 
 1. Download Godot 4.8 Standard and create or open a writable project.
-2. Extract the **Addon** archive or obtain the repository source. Copy its addons folder into the folder containing project.godot. If updating from an earlier version, stop play, save your work, disable the plugin and back up the old hannes_terrain_toolkit folder before replacing it. Do not copy the Developer or Demo project configuration over your game.
+2. Extract the **Addon** archive or obtain the repository source. Copy its addons folder into the folder containing project.godot. If updating from an earlier version, stop play, save your work, disable the plugin and back up the old hannes_terrain_toolkit folder before replacing it. Keep your game’s project.godot file.
 3. Confirm res://addons/hannes_terrain_toolkit/plugin.cfg exists in Godot's FileSystem.
 4. Open **Project → Project Settings → Plugins** and enable **HANNES Terrain Toolkit for Godot**.
 5. The **HANNES** dock is brought forward during activation. If hidden or moved, use **Project → Tools → HANNES Terrain Toolkit**.

@@ -2,7 +2,7 @@
 
 **Easy to learn. Powerful by design.**
 
-A free, independent MIT-licensed toolkit that turns a static landscape into a playable, editable Godot scene. **Version 1.0.0 Stable**, tested with Godot 4.8 Standard. Written in GDScript. No service, account, telemetry, runtime libraries or HANNES installation required.
+A free, independent MIT-licensed toolkit that turns a static landscape into a playable, editable Godot scene. **Version 1.0.1 Stable**, tested with Godot 4.8 Standard. Written in GDScript. No service, account, telemetry, runtime libraries or HANNES installation required.
 
 ## Download
 

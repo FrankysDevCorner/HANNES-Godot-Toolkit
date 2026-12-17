@@ -5,12 +5,9 @@ const Terrain = preload("terrain.gd")
 static func bodies(part: Node) -> Array:
 	return part.get_children().filter(func(n): return n is StaticBody3D)
 
-static func needs_bake(basis: Basis) -> bool:
-	return not (basis.is_conformal() and is_equal_approx(basis.x.length(), 1.0) and basis.determinant() > 0)
-
 static func shape_for(part: MeshInstance3D) -> Shape3D:
 	var basis := part.global_basis
-	if not needs_bake(basis):
+	if not Terrain.needs_bake(basis):
 		return part.mesh.create_trimesh_shape()
 	# Non-uniform scale and reflections must not reach the physics body.
 	var faces := Transform3D(basis, Vector3.ZERO) * part.mesh.get_faces()
@@ -54,7 +51,7 @@ static func generate(root: Node3D, layer: int, mask: int, history: EditorUndoRed
 					op[1].free()
 			return "Could not create a triangle shape. Check the mesh."
 		var basis := part.global_basis
-		if needs_bake(basis):
+		if Terrain.needs_bake(basis):
 			body.basis = basis.inverse()
 		body.add_child(shape)
 		plan.append([part,body,shape])

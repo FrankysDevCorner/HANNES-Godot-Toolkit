@@ -1,5 +1,14 @@
 # Changes
 
+## 1.0.1 Stable · 2026-12-17
+
+Maintenance release during feature freeze. Scene format and player controls are unchanged.
+
+- Share the collision transform check between GLB import and collision generation. The internal helper moved from Collision.needs_bake to Terrain.needs_bake.
+- Remove an unused script preload and a redundant selection reset.
+- Add regression checks for rotation, uniform and non-uniform scaling, and reflections.
+- Correct the quick start and installation notes. Keep buildings and scenery outside the terrain root because the toolkit includes all descendant meshes in terrain operations.
+
 ## 1.0.0 Stable · 2026-12-16
 
 First public release, based on the tested R4 evaluation. No functional changes.

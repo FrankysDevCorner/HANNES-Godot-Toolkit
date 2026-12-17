@@ -25,11 +25,11 @@ with tempfile.TemporaryDirectory() as work, tempfile.TemporaryDirectory() as ext
     for name in {"Valley128", "WithCollision", "Valley"+size}:
         shutil.copy(base/"examples"/(name+".glb"),root/"examples")
     cfg = (base/"project.godot").read_text() + '\n[editor]\n\nrun/main_run_args="--headless"\n'
-    fixture = root/"addons/check_r1"
+    fixture = root/"addons/check_terrain"
     fixture.mkdir()
     for name in ("plugin.cfg","check.gd"):
         shutil.copy(base/"tests/editor_fixture"/name,fixture)
-    (root/"project.godot").write_text(cfg.replace('plugin.cfg")','plugin.cfg", "res://addons/check_r1/plugin.cfg")'))
+    (root/"project.godot").write_text(cfg.replace('plugin.cfg")','plugin.cfg", "res://addons/check_terrain/plugin.cfg")'))
     gate("Godot Engine v4.8","--import")
     gate("GEOMETRY_RESULT 0","-s","tests/geometry.gd")
     gate("BENCH "+size,"-s","tests/bench.gd","--",size)
@@ -48,7 +48,7 @@ with tempfile.TemporaryDirectory() as work, tempfile.TemporaryDirectory() as ext
         shutil.copy(base/"LICENSE",out/"LICENSE")
         (out/"project.godot").write_text('''config_version=5
 [application]
-config/name="HANNES Terrain Toolkit — Valley Walk (R2)"
+config/name="HANNES Terrain Toolkit — Valley Walk"
 run/main_scene="res://examples/Scaled256.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 [rendering]

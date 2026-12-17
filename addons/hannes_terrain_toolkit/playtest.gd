@@ -1,7 +1,6 @@
 @tool
 extends RefCounted
 const Walker = preload("walker.gd")
-const Terrain = preload("terrain.gd")
 
 static func attach(root: Node, child: Node, title: String, owner: Node) -> void:
 	child.name = title

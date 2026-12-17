@@ -13,6 +13,10 @@ func _initialize():
 	run.call_deferred()
 
 func run():
+	check(not Terrain.needs_bake(Basis(Vector3.UP, 0.7)), "Reuse rotated unit collision")
+	check(Terrain.needs_bake(Basis.from_scale(Vector3.ONE * 2)), "Bake uniform scale")
+	check(Terrain.needs_bake(Basis.from_scale(Vector3(1, 2, 1))), "Bake non-uniform scale")
+	check(Terrain.needs_bake(Basis.from_scale(Vector3(-1, 1, 1))), "Bake reflection")
 	check(Terrain.prepare(null,"bad.glb").has("error"),"Null asset")
 	var empty := PackedScene.new()
 	var parent := Node3D.new()

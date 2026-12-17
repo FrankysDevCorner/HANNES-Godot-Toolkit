@@ -1,6 +1,6 @@
 # Possible future work
 
-R2 focuses on native import, workflow, progress and dimension adjustment. R3 is a presentation-only refinement of the R2 workflow. Feature freeze is active; these longer-term ideas have no implementation or release commitment.
+Version 1.0.1 is under feature freeze. The ideas below have no implementation or release commitment.
 
 - Nature Toolkit could place grass, trees and rocks with MultiMesh, masks, elevation, slope and repeatable seeds.
 - World Building could use region metadata for water, rivers, roads and buildings.

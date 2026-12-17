@@ -19,9 +19,9 @@ Choose **Open Terrain** before testing if you want to change its proportions.
 - **Height (%)** scales the vertical range relative to the original terrain. 50% makes the elevation differences half as large. 100% restores the original height range.
 - **Lock aspect ratio** links the horizontal fields using the currently applied aspect ratio. Turn it off to stretch one direction independently.
 - **Apply Dimensions** updates the actual terrain geometry in the normal 3D viewport. The horizontal centre and lowest elevation stay fixed. It does not change source mesh resources, materials, resolution or the player's scale. Managed/imported collision and the generated spawn are cleared, not scaled, so they cannot silently disagree with the new surface.
-- **Reset** fills in the original dimensions; apply to confirm. For older R1 scenes, the initial reference is their current dimensions at first resize. **Discard** clears pending fields without touching geometry.
+- **Reset** fills in the original dimensions; apply to confirm. For older scenes without stored dimensions, the initial reference is their current dimensions at first resize. **Discard** clears pending fields without touching geometry.
 
-Quick Playtest will rebuild the required collision and spawn. A flat terrain cannot gain elevation through a height scale. Custom static bodies, custom children on terrain meshes or a custom child on the spawn marker block resizing to protect your edits. Resize before attaching gameplay objects. If the scene already has unrelated world objects, those remain in place. UI values are bounded and near-singular or excessively large transform ratios are rejected.
+Quick Playtest will rebuild the required collision and spawn. A flat terrain cannot gain elevation through a height scale. Custom static bodies, custom children on terrain meshes or a custom child on the spawn marker block resizing to protect your edits. Resize before attaching gameplay objects. The toolkit treats every MeshInstance3D below the terrain root as terrain. Keep scenery meshes in a separate parent scene so resizing and collision preparation leave them alone. UI values are bounded and near-singular or excessively large transform ratios are rejected.
 
 ## Manual setup
 
@@ -43,7 +43,7 @@ If keyboard or mouse control seems unresponsive, select **Input** (not 3D) in Go
 
 ## What is happening?
 
-The status at the top explains the current stage: copy/import, scene creation, exact collision, spawn search, save and start. Busy actions are locked. Godot still performs some heavy engine calls synchronously, so the activity bar can pause; this does not represent a percentage or an estimated time. Start at 256² for exploration, then test target resolution.
+The fixed footer shows the current stage, from import through collision and spawn preparation to launch. Actions are locked while the toolkit is busy. Godot runs some operations synchronously, so the activity bar can pause. It does not estimate remaining time. Start at 256² for exploration, then test target resolution.
 
 ## Keeping your work
 
@@ -51,4 +51,4 @@ Collision creation, managed bit changes, marker edits and resizing support edito
 
 Older generated scenes stay usable without the plugin. Use **Make Unique** before changing a shared material. If changing transforms or mesh geometry directly through Godot rather than through the toolkit, remove managed static bodies, prepare collision again and place the spawn again. Prepare Collision by itself preserves existing shapes. Runtime physics must agree with the visual terrain.
 
-Use the supplied standalone demo or a clean project to isolate custom autoloads, which Godot may run in any scene. For custom gameplay, instance the terrain scene alone.
+Use a clean project to isolate custom autoloads, which Godot may run in any scene. For custom gameplay, instance the terrain scene alone.
